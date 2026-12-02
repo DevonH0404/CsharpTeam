@@ -36,6 +36,7 @@ public class Book
 
     public void CheckOut()
     {
+
         if (!IsAvailable)
             throw new InvalidOperationException($"No available copies of '{Title}' to check out.");
 

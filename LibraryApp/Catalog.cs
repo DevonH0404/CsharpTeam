@@ -110,4 +110,40 @@ public class Catalog
     {
         return _books.Sum(b => b.AvailableCopies);
     }
+    // function to write the catalog to a file, will overwrite the file if it already exists
+    public void FileWrite()
+    {
+        using (StreamWriter writer = new StreamWriter("catalog.csv"))
+        {
+            foreach (var book in _books)
+            {
+                writer.WriteLine($"{book.Title},{book.Author},{book.Isbn},{book.TotalCopies},{book.AvailableCopies}");
+            }
+        }
+    }
+    // reads catalog into memory from file
+    public void FileRead()
+    {
+        if (!File.Exists("catalog.csv"))
+            return;
+        using (StreamReader reader = new StreamReader("catalog.csv"))
+        {
+            string? line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                var parts = line.Split(',');
+                if (parts.Length == 5)
+                {
+                    string title = parts[0];
+                    string author = parts[1];
+                    string isbn = parts[2];
+                    int totalCopies = int.Parse(parts[3]);
+                    int availableCopies = int.Parse(parts[4]);
+                    var book = new Book(title, author, isbn, totalCopies);
+                    // set the available copies to the value read from the file
+                    _books.Add(book);
+                }
+            }
+        }
+    }
 }
