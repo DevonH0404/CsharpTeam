@@ -31,6 +31,12 @@ public class Book
         TotalCopies = totalCopies;
         AvailableCopies = totalCopies;
     }
+    // overloaded constructor for the memeber checkedoutbooks list
+    public Book(string title, string author) 
+    {
+        Title = title;
+        Author = author;
+    }
 
     public bool IsAvailable => AvailableCopies > 0;
 

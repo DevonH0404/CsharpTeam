@@ -10,8 +10,8 @@ public class Catalog
     private readonly List<Book> _books = new();
     private readonly List<Member> _members = new();
 
-    public IReadOnlyList<Book> Books => _books.AsReadOnly();
-    public IReadOnlyList<Member> Members => _members.AsReadOnly();
+    public IReadOnlyList<Book> Books => _books;
+    public IReadOnlyList<Member> Members => _members;
 
     public void AddBook(Book book)
     {

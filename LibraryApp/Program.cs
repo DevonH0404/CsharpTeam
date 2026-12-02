@@ -15,12 +15,12 @@ public class Program
         {
             // load catalog from file
             catalog.FileRead();
-            Member member2 = new Member("TestMember2", 2);
-            catalog.AddMember(member2);
+            //Member member2 = new Member("TestMember2", 2);
+            //catalog.AddMember(member2);
 
             // create member for testing
             catalog.AddMember(member);
-
+  
             // Removed 'var' so it uses the class-level static catalog field instead of shadowing it
             //catalog.AddBook(new Book("The Pragmatic Programmer", "David Thomas", "9780135957059", 3));
             //catalog.AddBook(new Book("Clean Code", "Robert C. Martin", "9780132350884", 2));
@@ -122,6 +122,7 @@ public class Program
                             Book selectedBook = availableBooks[index];
 
                             catalog.CheckOutBook(selectedBook.Isbn, member.MemberId);
+                            member.fileWrite();
                         }
                         else
                         {
@@ -151,13 +152,14 @@ public class Program
 
     public static void ReturnBook()
     {
+        member.fileRead();
         ClearConsole();
 
         try
         {
             // only show books that are being checked out currently by the member
             var returnableBooks = catalog.Books
-                .Where(x => member.CheckedOutBooks.Contains(x))
+                .Where(x => member.CheckedOutBooks.Any(b => b.Title == x.Title))
                 .ToList();
 
             // if their are books, display them
