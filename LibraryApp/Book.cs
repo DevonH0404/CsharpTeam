@@ -31,11 +31,11 @@ public class Book
         TotalCopies = totalCopies;
         AvailableCopies = totalCopies;
     }
-    // overloaded constructor for the memeber checkedoutbooks list
-    public Book(string title, string author) 
+
+    // Overload for reconstructing a checked-out book record.
+    public Book(string title, string author, string isbn)
+        : this(title, author, isbn, 0)
     {
-        Title = title;
-        Author = author;
     }
 
     public bool IsAvailable => AvailableCopies > 0;
