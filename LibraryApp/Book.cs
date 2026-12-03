@@ -32,10 +32,17 @@ public class Book
         AvailableCopies = totalCopies;
     }
 
+    // Overload for reconstructing a checked-out book record.
+    public Book(string title, string author, string isbn)
+        : this(title, author, isbn, 0)
+    {
+    }
+
     public bool IsAvailable => AvailableCopies > 0;
 
     public void CheckOut()
     {
+
         if (!IsAvailable)
             throw new InvalidOperationException($"No available copies of '{Title}' to check out.");
 
