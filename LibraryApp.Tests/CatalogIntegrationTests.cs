@@ -8,7 +8,7 @@ public class CatalogIntegrationTests
     {
         Book book = new Book("Test", "Author", "123456789", 1);
         Catalog catalog = new Catalog();
-        Member member = new Member("Test", 1);
+        Member member = new Member("Test", 1, "password123");
         catalog.AddMember(member);
         catalog.AddBook(book);
 
@@ -21,7 +21,7 @@ public class CatalogIntegrationTests
     {
         Book book = new Book("TestBook", "Author", "123456789", 1);
         Catalog catalog = new Catalog();
-        Member member = new Member("Test", 1);
+        Member member = new Member("Test", 1, "password123");
         catalog.AddMember(member);
         catalog.AddBook(book);
 
@@ -41,7 +41,7 @@ public class CatalogIntegrationTests
     public void Catalog_Checking_Out_Inexistent_ISBN_Returns_Exception()
     {
         Catalog catalog = new Catalog();
-        Member member = new Member("Test", 1);
+        Member member = new Member("Test", 1, "password123");
         Assert.Throws<InvalidOperationException>(() => catalog.CheckOutBook("123456789", 1));
 
     }

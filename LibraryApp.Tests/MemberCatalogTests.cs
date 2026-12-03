@@ -23,7 +23,7 @@ public class MemberCatalogTests
     {
         // Arrange
         var catalog = new Catalog();
-        var member = new Member("TestMember", 1);
+        var member = new Member("TestMember", 1, "password123");
 
         // Act
         catalog.AddMember(member);
@@ -36,7 +36,7 @@ public class MemberCatalogTests
     {
         // Arrange
         var catalog = new Catalog();
-        var member = new Member("TestMember", 1);
+        var member = new Member("TestMember", 1, "password123");
         catalog.AddMember(member);
         // Act
         try
@@ -56,7 +56,7 @@ public class MemberCatalogTests
     {
         // Arrange
         var catalog = new Catalog();
-        var member = new Member("TestMember", 1);
+        var member = new Member("TestMember", 1, "password123");
         catalog.AddMember(member);
         // Act
         var foundMember = catalog.FindMemberById(1);
@@ -91,8 +91,8 @@ public class MemberCatalogTests
     {
         // Arrange
         var catalog = new Catalog();
-        var member1 = new Member("John Doe", 1);
-        var member2 = new Member("Jane Smith", 2);
+        var member1 = new Member("John Doe", 1, "password123");
+        var member2 = new Member("Jane Smith", 2, "password456");
         catalog.AddMember(member1);
         catalog.AddMember(member2);
         // Act
@@ -106,8 +106,8 @@ public class MemberCatalogTests
     {
         // Arrange
         var catalog = new Catalog();
-        var member1 = new Member("John Doe", 1);
-        var member2 = new Member("Jane Smith", 2);
+        var member1 = new Member("John Doe", 1, "password123");
+        var member2 = new Member("Jane Smith", 2, "password456");
         catalog.AddMember(member1);
         catalog.AddMember(member2);
         // Act
@@ -120,7 +120,7 @@ public class MemberCatalogTests
     {
         // Arrange
         var catalog = new Catalog();
-        var member = new Member("John Doe", 1);
+        var member = new Member("John Doe", 1, "password123");
         var book = new Book("Sample Title", "Sample Author", "0000000000000", 3);
         catalog.AddMember(member);
         catalog.AddBook(book);
@@ -134,7 +134,7 @@ public class MemberCatalogTests
     {
         // Arrange
         var catalog = new Catalog();
-        var member = new Member("John Doe", 1);
+        var member = new Member("John Doe", 1, "password123");
         catalog.AddMember(member);
         for (int i = 0; i < 5; i++)
         {
@@ -154,7 +154,7 @@ public class MemberCatalogTests
         //System.InvalidOperationException: John Doe does not currently have Sample Title checked out.
         // Arrange
         var catalog = new Catalog();
-        var member = new Member("John Doe", 1);
+        var member = new Member("John Doe", 1, "password123");
         var book = new Book("Sample Title", "Sample Author", "0000000000000", 3);
         catalog.AddMember(member);
         catalog.AddBook(book);
@@ -170,7 +170,7 @@ public class MemberCatalogTests
     {
         // Arrange
         var catalog = new Catalog();
-        var member = new Member("John Doe", 1);
+        var member = new Member("John Doe", 1, "password123");
         var book = new Book("Sample Title", "Sample Author", "0000000000000", 3);
         catalog.AddMember(member);
         catalog.AddBook(book);

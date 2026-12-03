@@ -6,14 +6,14 @@ public class Program
     private static Catalog catalog = new Catalog();
 
     // just create a member on program run for demo, if we implement a csv, store members in there
-    private static Member member = new Member("TestMember", 1);
+    private static Member member = new Member("TestMember", 1, "password123");
 
     public static void Main(string[] args)
     {
         // optimally for book reservation, we load from a csv and if a member is reserving a book and it's available, we check it out for them automatically
         try
         {
-            Member member2 = new Member("TestMember2", 2);
+            Member member2 = new Member("TestMember2", 2, "password456");
             catalog.AddMember(member2);
 
             // create member for testing
