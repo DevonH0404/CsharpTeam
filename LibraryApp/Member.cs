@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text;
+using System.Security.Cryptography;
 
 namespace LibraryApp
 {
@@ -10,13 +12,19 @@ namespace LibraryApp
         private int _memberId;
         private List<Book> _checkedOutBooks = new();
 
+        //private variables for password handling
+        private string _salt;
+        private string _hashedPassword;
+
         // Public variables
         public string Name { get { return _name; } set { _name = value; } }
         public int MemberId { get { return _memberId; } set { _memberId = value; } }
         public List<Book> CheckedOutBooks { get { return _checkedOutBooks; } set { _checkedOutBooks = value; } }
+        public readonly string? Salt;
+        public readonly string? HashedPassword;
 
         // Constructor
-        public Member(string name, int memberId)
+        public Member(string name, int memberId, string password)
         {
             // Invalid input handling
             if (string.IsNullOrWhiteSpace(name))
@@ -28,9 +36,12 @@ namespace LibraryApp
             // Assigning constructor values
             Name = name;
             MemberId = memberId;
+            (string hash, string salt) = PasswordHasher.Hash(password);
+            _hashedPassword = HashedPassword = hash;
+            _salt = Salt = salt;
         }
 
-        // Methods
+        #region Check Out
         public void CheckOut(Book book)
         {
             // Invalid checkout handling
@@ -44,7 +55,9 @@ namespace LibraryApp
             CheckedOutBooks.Add(book);
 
         }
-        // Return
+        #endregion
+
+        #region Return
         public void Return(Book book)
         {
             // Invalid return handling
@@ -53,5 +66,28 @@ namespace LibraryApp
             // Remove book from List
             CheckedOutBooks.Remove(book);
         }
+        #endregion
+
+        #region Set Password
+        private (string hash, string salt) SetPassword(string plainpassword)
+        {
+            if (string.IsNullOrWhiteSpace(plainpassword))
+                throw new ArgumentException("Password cannot be empty.", nameof(plainpassword));
+            else if (plainpassword.Length < 8)
+                throw new ArgumentException("Password must be at least 8 characters long.", nameof(plainpassword));
+            return PasswordHasher.Hash(plainpassword);
+        }
+        #endregion
+
+        #region Verify Password
+        public bool VerifyPassword(string plainpassword)
+        {
+            if (string.IsNullOrWhiteSpace(plainpassword))
+                throw new ArgumentException("Password cannot be empty.", nameof(plainpassword));
+            else if (plainpassword.Length < 8)
+                throw new ArgumentException("Password must be at least 8 characters long.", nameof(plainpassword));
+            return PasswordHasher.Verify(plainpassword, _hashedPassword, _salt);
+        }
+        #endregion
     }//end of Member
 }//end of namespace
