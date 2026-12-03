@@ -13,6 +13,12 @@ namespace LibraryApp.Tests;
 ///     CheckOutBook_ThrowsException_WhenMemberHasMaxBooksCheckedOut,
 ///     ReturnBook_RemovesBookFromMemberCheckedOutBooks_WhenCheckedOut,
 ///     ReturnBook_ThrowsException_WhenBookNotCheckedOutByMember,
+///     RegisterMember_RegistersNewMemberToCatalog
+///     RegisterMember_NewMembersHaveDifferentMemberId
+///     RegisterMember_InvalidNamesAndPasswordsFail_WithoutChangingCatalog
+///     RegisterMember_NewMemberCanVerifyPassword
+///     AuthenticateMember_AuthenticatesMember
+///     AuthenticateMember_ReturnsNull_WithWrongPassword
 /// </summary>
 
 [TestClass]
@@ -178,4 +184,8 @@ public class MemberCatalogTests
         // Assert
         Assert.Throws<InvalidOperationException>(() => catalog.ReturnBook("0000000000000", 1));
     }
+
+    //Brand new Catalog verification tests!
+    
+
 }
