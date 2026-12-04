@@ -242,7 +242,7 @@ public class MemberCatalogTests
         // Assert
         catch (ArgumentException ex)
         {
-            Assert.AreEqual("Password must be at least 6 characters long. (Parameter 'password')", ex.Message);
+            Assert.AreEqual("Password must be at least 8 characters long. (Parameter 'plainpassword')", ex.Message);
             Assert.AreEqual(0, catalog.Members.Count);
             return;
         }
