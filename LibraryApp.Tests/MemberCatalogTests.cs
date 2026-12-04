@@ -216,38 +216,38 @@ public class MemberCatalogTests
         // Arrange
         var catalog = new Catalog();
         // Act
-        try 
+        try
         {
             Member member = new Member("", 1, "password123");
-		}
+        }
         // Assert
-        catch(ArgumentException ex)
-		{
-			Assert.AreEqual("Name cannot be empty. (Parameter 'name')", ex.Message);
-			Assert.AreEqual(0, catalog.Members.Count);
-			return;
-		}
-	}
+        catch (ArgumentException ex)
+        {
+            Assert.AreEqual("Name cannot be empty. (Parameter 'name')", ex.Message);
+            Assert.AreEqual(0, catalog.Members.Count);
+            return;
+        }
+    }
 
-	[TestMethod]
-	public void RegisterMember_InvalidPasswordFail_WithoutChangingCatalog()
-	{
-		// Arrange
-		var catalog = new Catalog();
-		// Act
-		try
-		{
-			Member member = new Member("John Doe", 1, "short6");
-		}
-		// Assert
-		catch (ArgumentException ex)
-		{
-			Assert.AreEqual("Password must be at least 6 characters long. (Parameter 'password')", ex.Message);
-			Assert.AreEqual(0, catalog.Members.Count);
-			return;
-		}
-	}
-	[TestMethod]
+    [TestMethod]
+    public void RegisterMember_InvalidPasswordFail_WithoutChangingCatalog()
+    {
+        // Arrange
+        var catalog = new Catalog();
+        // Act
+        try
+        {
+            Member member = new Member("John Doe", 1, "short6");
+        }
+        // Assert
+        catch (ArgumentException ex)
+        {
+            Assert.AreEqual("Password must be at least 6 characters long. (Parameter 'password')", ex.Message);
+            Assert.AreEqual(0, catalog.Members.Count);
+            return;
+        }
+    }
+    [TestMethod]
     public void RegisterMember_NewMemberCanVerifyPassword()
     {
         // Arrange
@@ -265,23 +265,23 @@ public class MemberCatalogTests
         var catalog = new Catalog();
         var member = catalog.RegisterMember("Jane Doe", "password123");
 
-		// Act
-		member = catalog.AuthenticateMember(member.MemberId, "password123");
+        // Act
+        member = catalog.AuthenticateMember(member.MemberId, "password123");
 
-		// Assert
+        // Assert
         Assert.AreSame(member, catalog.Members.Last());
-	}
+    }
 
     [TestMethod]
     public void AuthenticateMember_ReturnsNull_WithWrongPassword()
     {
         // Arrange
         var catalog = new Catalog();
-		// Act
-		var authenticatedMember = catalog.AuthenticateMember(1, "wrongpassword");
-		// Assert
-		Assert.IsNull(authenticatedMember);
-	}
+        // Act
+        var authenticatedMember = catalog.AuthenticateMember(1, "wrongpassword");
+        // Assert
+        Assert.IsNull(authenticatedMember);
+    }
 
     [TestMethod]
     public void AuthenticateMember_ReturnsNull_WithUnknownMemberId()

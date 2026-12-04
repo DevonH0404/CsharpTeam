@@ -78,7 +78,7 @@ public class Catalog
             .Where(m => m.Name.Contains(nameQuery, StringComparison.OrdinalIgnoreCase))
             .ToList();
     }
-    public Member RegisterMember(string name, string password) 
+    public Member RegisterMember(string name, string password)
     {
         // Determine the next ID
         int newMemberId = Members.Count + 1;
@@ -92,7 +92,7 @@ public class Catalog
         //Return the created Member
         return FindMemberById(newMemberId);
     }
-    public Member? AuthenticateMember(int memberId, string password) 
+    public Member? AuthenticateMember(int memberId, string password)
     {
         // Find Member with matching memberId
         try
@@ -102,14 +102,14 @@ public class Catalog
             try
             {
                 CheckingMember.VerifyPassword(password);
-				return CheckingMember;
-			}
-            catch (ArgumentException argEx)
+                return CheckingMember;
+            }
+            catch (ArgumentException)
             {
                 return null;
             }
         }
-        catch (InvalidOperationException) 
+        catch (InvalidOperationException)
         {
             return null;
         }
