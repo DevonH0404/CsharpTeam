@@ -1,4 +1,5 @@
 namespace LibraryApp;
+
 public class Program
 {
     // make these accessible for entire program.cs

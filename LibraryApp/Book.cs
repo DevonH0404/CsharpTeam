@@ -72,7 +72,7 @@ public class Book
             // remove the book from the member's checked out books list and write to file
             member.FileRead();
             member.CheckedOutBooks.Remove(this);
-            
+
             Console.WriteLine($"Successfully returned {Title}.");
         }
         else
