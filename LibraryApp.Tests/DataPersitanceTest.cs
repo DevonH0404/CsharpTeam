@@ -35,4 +35,36 @@ public class DataPersitanceTest
         // Assert
         Assert.IsTrue(testBook.isOverdue);
     }
+    [TestMethod]
+    public void MemberFileWrite_WhenMutipleMebersCheckOutBooks_WritesCorrectlyToFile()
+    {
+        // Arrange
+        Member testMember = new Member("Test Member", 1);
+        Book testBook1 = new Book("Test Book 1", "Test Author 1", "12345", 5);
+        Book testBook2 = new Book("Test Book 2", "Test Author 2", "67890", 3);
+        // Act
+        testMember.CheckOut(testBook1);
+        testMember.CheckOut(testBook2);
+        testMember.fileWrite(); // Write to file
+        // Read the file and verify its contents
+        var lines = File.ReadAllLines("member.csv");
+        Assert.AreEqual(2, lines.Length); // Expecting two lines for two checked out books
+        Assert.IsTrue(lines[0].Contains("Test Member") && lines[0].Contains("Test Book 1"));
+        Assert.IsTrue(lines[1].Contains("Test Member") && lines[1].Contains("Test Book 2"));
+    }
+    [TestMethod]
+    public void ReturnBook_WhenBookIsReturned_RemovesBookFromMemberCheckedOutList()
+    {
+        // Arrange
+        Member testMember = new Member("Test Member", 1);
+        Book testBook = new Book("Test Book", "Test Author", "12345", 5);
+        testMember.CheckOut(testBook);
+        testMember.fileWrite(); // Write to file
+        // Act
+        testMember.Return(testBook);
+        testMember.fileWrite(); // Write to file after returning the book
+        // Read the file and verify that the book is no longer in the member's checked out list
+        var lines = File.ReadAllLines("member.csv");
+        Assert.IsFalse(lines.Any(line => line.Contains("Test Book")));
+    }
 }

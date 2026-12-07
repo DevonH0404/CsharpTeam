@@ -117,21 +117,29 @@ public class Book
     {
         if (!File.Exists("member.csv"))
             return;
-        using (StreamReader reader = new StreamReader("member.csv"))
+        try
         {
-            // read the file line by line and check if the book title matches the book in question, if it does, set the due date to the date in the file
-            string line;
-            while ((line = reader.ReadLine()) != null)
+            using (StreamReader reader = new StreamReader("member.csv"))
             {
-                var parts = line.Split(','); 
-                if (parts.Length == 4)
+                // read the file line by line and check if the book title matches the book in question, if it does, set the due date to the date in the file
+                string line;
+                while ((line = reader.ReadLine()) != null)
                 {
-                    string bookTitle = parts[1];          
-                    if (string.Equals(this.Title, bookTitle)){
-                        DueDate = DateTime.Parse(parts[3]);
+                    var parts = line.Split(',');
+                    if (parts.Length == 4)
+                    {
+                        string bookTitle = parts[1];
+                        if (string.Equals(this.Title, bookTitle))
+                        {
+                            DueDate = DateTime.Parse(parts[3]);
+                        }
                     }
                 }
             }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error reading due date from file: {ex.Message}");
         }
     }
     public void CheckOverdue()
