@@ -91,6 +91,7 @@ namespace LibraryApp
 
             // Add book to List
             CheckedOutBooks.Add(book);
+            book.AvailableCopies--;
 
         }
         #endregion

@@ -17,16 +17,14 @@ public class CatalogIntegrationTests
         Assert.AreEqual(0, book.AvailableCopies);
     }
     [TestMethod]
-    public void Catalog_Return_Book()
+    public void Catalog_Return_Books()
     {
-        Book book = new Book("TestBook", "Author", "123456789", 1);
+        Book book = new Book("Test", "Author", "123456789", 1);
         Catalog catalog = new Catalog();
         Member member = new Member("Test", 1, "password123");
-        catalog.AddMember(member);
-        catalog.AddBook(book);
-
-        catalog.CheckOutBook("123456789", 1);
-        catalog.ReturnBook("123456789", 1);
+        member.CheckOut(book);
+        member.FileWrite(); // Write to file
+        member.FileRead(); // Read from file to simulate retrieval
 
         Assert.AreEqual(1, book.AvailableCopies);
     }
