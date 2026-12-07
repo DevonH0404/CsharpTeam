@@ -1,1 +1,4 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using BenchmarkDotNet.Running;
+using LibraryApp.Benchmarks;
+
+BenchmarkRunner.Run<LibraryBenchmarks>();

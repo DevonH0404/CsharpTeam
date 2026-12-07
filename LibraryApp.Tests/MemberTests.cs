@@ -10,7 +10,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 ///		CheckOut_ThrowsException_WhenMaxBooksCheckedOut,
 ///		Return_RemovesBookFromCheckedOutBooks,
 ///		Return_ThrowsException_WhenBookNotCheckedOut,
-///		Return_ThrowsException_WhenBookNotCheckedOutByMember,
+///		Return_ThrowsException_WhenBookNotCheckedOutByMember
 /// </summary>
 
 [TestClass]
@@ -20,7 +20,7 @@ public class MemberTests
     public void CheckOut_AddsBookToCheckedOutBooks()
     {
         // Arrange
-        var member = new Member("John Doe", 1);
+        var member = new Member("John Doe", 1, "password123");
         var book = new Book("Sample Title", "Sample Author", "0000000000000", 3);
         // Act
         member.CheckOut(book);
@@ -31,7 +31,7 @@ public class MemberTests
     public void CheckOut_ThrowsException_WhenNoAvailableCopies()
     {
         // Arrange
-        var member = new Member("John Doe", 1);
+        var member = new Member("John Doe", 1, "password123");
         var book = new Book("Sample Title", "Sample Author", "0000000000000", 0);
         // Act
         try
@@ -49,7 +49,7 @@ public class MemberTests
     public void CheckOut_ThrowsException_WhenMaxBooksCheckedOut()
     {
         // Arrange
-        var member = new Member("John Doe", 1);
+        var member = new Member("John Doe", 1, "password123");
         for (int i = 0; i < 5; i++)
         {
             var book = new Book($"Sample Title {i}", "Sample Author", $"000000000000{i}", 3);
@@ -72,7 +72,7 @@ public class MemberTests
     public void Return_RemovesBookFromCheckedOutBooks()
     {
         // Arrange
-        var member = new Member("John Doe", 1);
+        var member = new Member("John Doe", 1, "password123");
         var book = new Book("Sample Title", "Sample Author", "0000000000000", 3);
         member.CheckOut(book);
         // Act
@@ -84,7 +84,7 @@ public class MemberTests
     public void Return_ThrowsException_WhenBookNotCheckedOut()
     {
         // Arrange
-        var member = new Member("John Doe", 1);
+        var member = new Member("John Doe", 1, "password123");
         var book = new Book("Sample Title", "Sample Author", "0000000000000", 3);
         // Act
         try
@@ -102,8 +102,8 @@ public class MemberTests
     public void Return_ThrowsException_WhenBookNotCheckedOutByMember()
     {
         // Arrange
-        var member1 = new Member("John Doe", 1);
-        var member2 = new Member("Jane Smith", 2);
+        var member1 = new Member("John Doe", 1, "password123");
+        var member2 = new Member("Jane Smith", 2, "password456");
         var book = new Book("Sample Title", "Sample Author", "0000000000000", 3);
         member1.CheckOut(book);
         // Act
