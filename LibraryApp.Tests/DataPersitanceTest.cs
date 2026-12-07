@@ -8,11 +8,11 @@ public class DataPersitanceTest
     {
         // Arrange
         Book testBook = new Book("Test Book", "Test Author", "12345", 5);
-        Member testMember = new Member("Test Member", 1);
+        Member testMember = new Member("Test Member", 1, "1234");
         // Act
         testMember.CheckOut(testBook);
-        testMember.fileWrite(); // Write to file
-        testMember.fileRead(); // Read from file to simulate retrieval
+        testMember.FileWrite(); // Write to file
+        testMember.FileRead(); // Read from file to simulate retrieval
         testBook.ReadDueDate(); // Read due date from file
         testBook.DueDate = DateTime.Now.AddDays(14).Date; // Set the due date to 14 days from now
 
@@ -24,11 +24,11 @@ public class DataPersitanceTest
     {
         // Arrange
         Book testBook = new Book("Test Book", "Test Author", "12345", 5);
-        Member testMember = new Member("Test Member", 1);
+        Member testMember = new Member("Test Member", 1, "1234");
         // Act
         testMember.CheckOut(testBook);
-        testMember.fileWrite(); // Write to file
-        testMember.fileRead(); // Read from file to simulate retrieval
+        testMember.FileWrite(); // Write to file
+        testMember.FileRead(); // Read from file to simulate retrieval
         testBook.ReadDueDate(); // Read due date from file
         testBook.DueDate = DateTime.Now.AddDays(-1).Date; // Set the due date to yesterday
         testBook.CheckOverdue(); // Check if the book is overdue
@@ -39,13 +39,13 @@ public class DataPersitanceTest
     public void MemberFileWrite_WhenMutipleMebersCheckOutBooks_WritesCorrectlyToFile()
     {
         // Arrange
-        Member testMember = new Member("Test Member", 1);
+        Member testMember = new Member("Test Member", 1, "1234");
         Book testBook1 = new Book("Test Book 1", "Test Author 1", "12345", 5);
         Book testBook2 = new Book("Test Book 2", "Test Author 2", "67890", 3);
         // Act
         testMember.CheckOut(testBook1);
         testMember.CheckOut(testBook2);
-        testMember.fileWrite(); // Write to file
+        testMember.FileWrite(); // Write to file
         // Read the file and verify its contents
         var lines = File.ReadAllLines("member.csv");
         Assert.AreEqual(2, lines.Length); // Expecting two lines for two checked out books
@@ -56,13 +56,13 @@ public class DataPersitanceTest
     public void ReturnBook_WhenBookIsReturned_RemovesBookFromMemberCheckedOutList()
     {
         // Arrange
-        Member testMember = new Member("Test Member", 1);
+        Member testMember = new Member("Test Member", 1, "1234");
         Book testBook = new Book("Test Book", "Test Author", "12345", 5);
         testMember.CheckOut(testBook);
-        testMember.fileWrite(); // Write to file
+        testMember.FileWrite(); // Write to file
         // Act
         testMember.Return(testBook);
-        testMember.fileWrite(); // Write to file after returning the book
+        testMember.FileWrite(); // Write to file after returning the book
         // Read the file and verify that the book is no longer in the member's checked out list
         var lines = File.ReadAllLines("member.csv");
         Assert.IsFalse(lines.Any(line => line.Contains("Test Book")));

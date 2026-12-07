@@ -39,6 +39,11 @@ public class Book
         : this(title, author, isbn, 0)
     {
     }
+   public Book(string title, string author)
+    {
+        this.Author = author;
+        this.Title = title;
+    }
 
     public bool IsAvailable => AvailableCopies > 0;
 
@@ -50,6 +55,7 @@ public class Book
         DueDate = DateTime.Now.AddDays(14);
 
         AvailableCopies--;
+
     }
 
     public void Return(Member member)
@@ -68,7 +74,7 @@ public class Book
             }
             else AvailableCopies++;
             // remove the book from the member's checked out books list and write to file
-            member.fileRead();
+            member.FileRead();
             member.CheckedOutBooks.Remove(this);
             
             Console.WriteLine($"Successfully returned {Title}.");
