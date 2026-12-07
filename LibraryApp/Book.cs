@@ -10,7 +10,7 @@ public class Book
     public string Author { get; set; }
     public string Isbn { get; set; }
     public int TotalCopies { get; set; }
-    public int AvailableCopies { get;set; }
+    public int AvailableCopies { get; set; }
     public List<Member> ReservedMembers { get; set; } = new();
     public List<Member> ReservedHistory { get; set; } = new();
     public DateTime? DueDate { get; set; }
