@@ -60,7 +60,7 @@ namespace LibraryApp
             {
                 foreach (var book in CheckedOutBooks)
                 {
-                    writer.WriteLine($"{_name},{book.Title},{book.Author},{DateTime.Now}");
+                    writer.WriteLine($"{_name},{book.Title},{book.Author},{DateTime.Now.Date}");
                 }
             }
         }

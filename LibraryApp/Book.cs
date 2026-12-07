@@ -13,6 +13,8 @@ public class Book
     public int AvailableCopies { get; private set; }
     public List<Member> ReservedMembers { get; set; } = new();
     public List<Member> ReservedHistory { get; set; } = new();
+    public DateTime? DueDate { get; set; }
+    public bool isOverdue = false;
 
     public Book(string title, string author, string isbn, int totalCopies)
     {
@@ -45,6 +47,7 @@ public class Book
 
         if (!IsAvailable)
             throw new InvalidOperationException($"No available copies of '{Title}' to check out.");
+        DueDate = DateTime.Now.AddDays(14);
 
         AvailableCopies--;
     }
@@ -64,6 +67,10 @@ public class Book
                 ReservedHistory.Add(reservedMember);
             }
             else AvailableCopies++;
+            // remove the book from the member's checked out books list and write to file
+            member.fileRead();
+            member.CheckedOutBooks.Remove(this);
+            
             Console.WriteLine($"Successfully returned {Title}.");
         }
         else
@@ -105,5 +112,38 @@ public class Book
             return true;
         else
             return false;
+    }
+    public void ReadDueDate()
+    {
+        if (!File.Exists("member.csv"))
+            return;
+        using (StreamReader reader = new StreamReader("member.csv"))
+        {
+            // read the file line by line and check if the book title matches the book in question, if it does, set the due date to the date in the file
+            string line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                var parts = line.Split(','); 
+                if (parts.Length == 4)
+                {
+                    string bookTitle = parts[1];          
+                    if (string.Equals(this.Title, bookTitle)){
+                        DueDate = DateTime.Parse(parts[3]);
+                    }
+                }
+            }
+        }
+    }
+    public void CheckOverdue()
+    {
+        ReadDueDate();
+        if (DueDate.HasValue && DateTime.Now > DueDate.Value)
+        {
+            isOverdue = true;
+        }
+        else
+        {
+            isOverdue = false;
+        }
     }
 }

@@ -1,5 +1,4 @@
 namespace LibraryApp;
-
 public class Program
 {
     // make these accessible for entire program.cs
@@ -15,21 +14,7 @@ public class Program
         {
             // load catalog from file
             catalog.FileRead();
-            //Member member2 = new Member("TestMember2", 2);
-            //catalog.AddMember(member2);
-
-            // create member for testing
             catalog.AddMember(member);
-  
-            // Removed 'var' so it uses the class-level static catalog field instead of shadowing it
-            //catalog.AddBook(new Book("The Pragmatic Programmer", "David Thomas", "9780135957059", 3));
-            //catalog.AddBook(new Book("Clean Code", "Robert C. Martin", "9780132350884", 2));
-
-            // this is the book with no copies available, use this for testing reservation
-            //catalog.AddBook(new Book("The DevOps Handbook", "Gene Kim", "9781942788003", 1));
-
-            // member2 checks out book to test reservation and unavailable functionality
-            //catalog.CheckOutBook("9781942788003", member2.MemberId);
 
             DisplayMenu();
             // save catalog to file
