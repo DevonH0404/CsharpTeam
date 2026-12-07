@@ -11,6 +11,8 @@ public class CatalogIntegrationTests
         Member member = new Member("Test", 1, "password123");
         catalog.AddMember(member);
         catalog.AddBook(book);
+        catalog.FileWrite(); // Write to file'
+        catalog.FileRead(); // Read from file to simulate retrieval
 
         catalog.CheckOutBook("123456789", 1);
 
