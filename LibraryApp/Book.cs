@@ -39,11 +39,7 @@ public class Book
         : this(title, author, isbn, 0)
     {
     }
-   public Book(string title, string author)
-    {
-        this.Author = author;
-        this.Title = title;
-    }
+
 
     public bool IsAvailable => AvailableCopies > 0;
 
@@ -128,7 +124,7 @@ public class Book
             using (StreamReader reader = new StreamReader("member.csv"))
             {
                 // read the file line by line and check if the book title matches the book in question, if it does, set the due date to the date in the file
-                string line;
+                string? line;
                 while ((line = reader.ReadLine()) != null)
                 {
                     var parts = line.Split(',');

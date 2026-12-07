@@ -57,7 +57,7 @@ namespace LibraryApp
 
             using (StreamReader reader = new StreamReader("member.csv"))
             {
-                string line;
+                string? line;
                 while ((line = reader.ReadLine()) != null)
                 {
                     var parts = line.Split(',');
