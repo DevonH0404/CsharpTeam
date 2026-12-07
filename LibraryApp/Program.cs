@@ -30,10 +30,10 @@ public class Program
                 catalog.AddBook(new Book("The DevOps Handbook", "Gene Kim", "9781942788003", 1));
 
                 // member2 checks out book to test reservation and unavailable functionality
-                
+
                 // this was messing up the smoke test
                 //catalog.CheckOutBook("9781942788003", member2.MemberId);
-                
+
                 catalog.FileWrite();
             }
 
