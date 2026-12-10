@@ -61,6 +61,7 @@ public class Book
                 var reservedMember = ReservedMembers[0];
                 reservedMember.CheckedOutBooks.Add(this);
                 ReservedMembers.RemoveAt(0);
+                reservedMember.ReservedBooks.Remove(this);
                 ReservedHistory.Add(reservedMember);
             }
             else AvailableCopies++;
@@ -84,7 +85,8 @@ public class Book
         else if (!ReservedMembers.Contains(member) && !ReservedHistory.Contains(member))
         {
             ReservedMembers.Add(member);
-            Console.WriteLine($"Successfully checked out {Title} to {member.Name}");
+            member.ReservedBooks.Add(this);
+            Console.WriteLine($"Successfully reserved {Title} for {member.Name}");
         }
     }
 
@@ -94,6 +96,7 @@ public class Book
         if (member is null)
             throw new ArgumentNullException(nameof(member));
         ReservedMembers.Remove(member);
+        member.ReservedBooks.Remove(this);
     }
 
     // checks to see if a member has reserved the book in the past, check this before letting this reserve a book, a user can't reserve a book they've already reserved
