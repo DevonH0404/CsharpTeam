@@ -60,7 +60,7 @@ public class Catalog
 
         _members.Add(member);
     }
-    public Member? FindMemberById(int memberId)
+    public Member FindMemberById(int memberId)
     {
         Member? member = _members.Find(m => m.MemberId == memberId);
         if (member == null)
@@ -77,6 +77,42 @@ public class Catalog
         return _members
             .Where(m => m.Name.Contains(nameQuery, StringComparison.OrdinalIgnoreCase))
             .ToList();
+    }
+    public Member RegisterMember(string name, string password)
+    {
+        // Determine the next ID
+        int newMemberId = Members.Count + 1;
+
+        // Construct the Member
+        Member NewMember = new Member(name, newMemberId, password);
+
+        // Add new Member to the Catalog
+        AddMember(NewMember);
+
+        //Return the created Member
+        return FindMemberById(newMemberId);
+    }
+    public Member? AuthenticateMember(int memberId, string password)
+    {
+        // Find Member with matching memberId
+        try
+        {
+            Member? CheckingMember = FindMemberById(memberId);
+            // VerifyPassword
+            try
+            {
+                CheckingMember.VerifyPassword(password);
+                return CheckingMember;
+            }
+            catch (ArgumentException)
+            {
+                return null;
+            }
+        }
+        catch (InvalidOperationException)
+        {
+            return null;
+        }
     }
 
     public void CheckOutBook(string isbn, int memberId)

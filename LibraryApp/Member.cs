@@ -36,7 +36,7 @@ namespace LibraryApp
             // Assigning constructor values
             Name = name;
             MemberId = memberId;
-            (string hash, string salt) = PasswordHasher.Hash(password);
+            (string hash, string salt) = SetPassword(password);
             _hashedPassword = HashedPassword = hash;
             _salt = Salt = salt;
         }
