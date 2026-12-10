@@ -96,6 +96,7 @@ public class Program
             else if (userChoice == "7")
             {
                 Console.WriteLine("Exiting the application.");
+                catalog.FileWrite(); // Write to file to save the catalog state before exiting
                 break;
             }
             else
@@ -140,6 +141,8 @@ public class Program
                             Book selectedBook = availableBooks[index];
 
                             catalog.CheckOutBook(selectedBook.Isbn, signedInMember.MemberId);
+                            catalog.FileWrite(); // Write to file to save the catalog state after checkout
+                            signedInMember.FileWrite(); // Write to file to save the checked out book
                         }
                         else
                         {
@@ -171,12 +174,12 @@ public class Program
     public static void ReturnBook()
     {
         ClearConsole();
-
+        signedInMember.FileRead(); // Read from file to get the latest checked out books for the member
         try
         {
             // only show books that are being checked out currently by the member
             var returnableBooks = catalog.Books
-                .Where(x => signedInMember.CheckedOutBooks.Contains(x))
+                .Where(x => signedInMember.CheckedOutBooks.Any(b => b.Isbn == x.Isbn))
                 .ToList();
 
             // if their are books, display them
