@@ -40,6 +40,44 @@ namespace LibraryApp
             _hashedPassword = HashedPassword = hash;
             _salt = Salt = salt;
         }
+        public void FileWrite()
+        {
+            using (StreamWriter writer = new StreamWriter("member.csv"))
+            {
+                foreach (var book in CheckedOutBooks)
+                {
+                    writer.WriteLine($"{_name},{book.Title},{book.Author},{DateTime.Now.Date},{book.Isbn}");
+                }
+            }
+        }
+        public void FileRead()
+        {
+            if (!File.Exists("member.csv"))
+                return;
+
+            using (StreamReader reader = new StreamReader("member.csv"))
+            {
+                string? line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    var parts = line.Split(',');
+                    if (parts.Length >= 4)
+                    {
+                        string name = parts[0];
+                        string title = parts[1];
+                        string author = parts[2];
+                        string isbn = parts[4];
+                        DateTime dueDate;
+                        if (DateTime.TryParse(parts[3], out dueDate))
+                        {
+                            Book book = new Book(title, author, isbn);
+                            book.DueDate = dueDate;
+                            CheckedOutBooks.Add(book);
+                        }
+                    }
+                }
+            }
+        }
 
         #region Check Out
         public void CheckOut(Book book)

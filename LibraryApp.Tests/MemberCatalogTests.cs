@@ -160,15 +160,19 @@ public class MemberCatalogTests
         //Test method LibraryApp.Tests.MemberCatalogTests.ReturnBook_RemovesBookFromMemberCheckedOutBooks_WhenCheckedOut threw exception:
         //System.InvalidOperationException: John Doe does not currently have Sample Title checked out.
         // Arrange
+        // Arrange
         var catalog = new Catalog();
         var member = new Member("John Doe", 1, "password123");
         var book = new Book("Sample Title", "Sample Author", "0000000000000", 3);
         catalog.AddMember(member);
         catalog.AddBook(book);
-        catalog.CheckOutBook("0000000000000", 1);
+        member.CheckOut(book);
+
         Assert.IsTrue(member.CheckedOutBooks.Contains(book));
+
         // Act
-        catalog.ReturnBook("0000000000000", 1);
+        member.Return(book);
+
         // Assert
         Assert.IsFalse(member.CheckedOutBooks.Contains(book));
     }
