@@ -8,7 +8,7 @@ public class DataPersitanceTest
     {
         // Arrange
         Book testBook = new Book("Test Book", "Test Author", "12345", 5);
-        Member testMember = new Member("Test Member", 1, "1234");
+        Member testMember = new Member("Test Member", 1, "12345678");
         // Act
         testMember.CheckOut(testBook);
         testMember.FileWrite(); // Write to file
@@ -24,7 +24,7 @@ public class DataPersitanceTest
     {
         // Arrange
         Book testBook = new Book("Test Book", "Test Author", "12345", 5);
-        Member testMember = new Member("Test Member", 1, "1234");
+        Member testMember = new Member("Test Member", 1, "12345678");
         // Act
         testMember.CheckOut(testBook);
         testMember.FileWrite(); // Write to file
@@ -39,7 +39,7 @@ public class DataPersitanceTest
     public void MemberFileWrite_WhenMutipleMebersCheckOutBooks_WritesCorrectlyToFile()
     {
         // Arrange
-        Member testMember = new Member("Test Member", 1, "1234");
+        Member testMember = new Member("Test Member", 1, "12345678");
         Book testBook1 = new Book("Test Book 1", "Test Author 1", "12345", 5);
         Book testBook2 = new Book("Test Book 2", "Test Author 2", "67890", 3);
         // Act
@@ -56,7 +56,7 @@ public class DataPersitanceTest
     public void ReturnBook_WhenBookIsReturned_RemovesBookFromMemberCheckedOutList()
     {
         // Arrange
-        Member testMember = new Member("Test Member", 1, "1234");
+        Member testMember = new Member("Test Member", 1, "12345678");
         Book testBook = new Book("Test Book", "Test Author", "12345", 5);
         testMember.CheckOut(testBook);
         testMember.FileWrite(); // Write to file
