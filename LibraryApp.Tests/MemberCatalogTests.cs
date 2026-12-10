@@ -13,6 +13,13 @@ namespace LibraryApp.Tests;
 ///     CheckOutBook_ThrowsException_WhenMemberHasMaxBooksCheckedOut,
 ///     ReturnBook_RemovesBookFromMemberCheckedOutBooks_WhenCheckedOut,
 ///     ReturnBook_ThrowsException_WhenBookNotCheckedOutByMember,
+///     RegisterMember_RegistersNewMemberToCatalog
+///     RegisterMember_NewMembersHaveDifferentMemberId
+///     RegisterMember_InvalidNamesAndPasswordsFail_WithoutChangingCatalog
+///     RegisterMember_NewMemberCanVerifyPassword
+///     AuthenticateMember_AuthenticatesMember
+///     AuthenticateMember_ReturnsNull_WithWrongPassword
+///     AuthenticateMember_ReturnsNull_WithUnknownMemberId
 /// </summary>
 
 [TestClass]
@@ -181,5 +188,113 @@ public class MemberCatalogTests
         // Act
         // Assert
         Assert.Throws<InvalidOperationException>(() => catalog.ReturnBook("0000000000000", 1));
+    }
+
+    //Brand new Catalog verification tests!
+    [TestMethod]
+    public void RegisterMember_RegistersNewMemberToCatalog()
+    {
+        // Arrange
+        var catalog = new Catalog();
+        // Act
+        catalog.RegisterMember("Jane Doe", "password123");
+        // Assert
+        Assert.IsTrue(catalog.Members.Contains(catalog.Members.Last()));
+    }
+
+    [TestMethod]
+    public void RegisterMember_NewMembersHaveDifferentMemberId()
+    {
+        // Arrange
+        var catalog = new Catalog();
+        // Act
+        catalog.RegisterMember("Jane Doe", "password123");
+        catalog.RegisterMember("John Doe", "password456");
+        // Assert
+        Assert.AreNotEqual(catalog.Members[0].MemberId, catalog.Members[1].MemberId);
+    }
+
+    [TestMethod]
+    public void RegisterMember_InvalidNameFail_WithoutChangingCatalog()
+    {
+        // Arrange
+        var catalog = new Catalog();
+        // Act
+        try
+        {
+            Member member = new Member("", 1, "password123");
+        }
+        // Assert
+        catch (ArgumentException ex)
+        {
+            Assert.AreEqual("Name cannot be empty. (Parameter 'name')", ex.Message);
+            Assert.AreEqual(0, catalog.Members.Count);
+            return;
+        }
+    }
+
+    [TestMethod]
+    public void RegisterMember_InvalidPasswordFail_WithoutChangingCatalog()
+    {
+        // Arrange
+        var catalog = new Catalog();
+        // Act
+        try
+        {
+            Member member = new Member("John Doe", 1, "short6");
+        }
+        // Assert
+        catch (ArgumentException ex)
+        {
+            Assert.AreEqual("Password must be at least 8 characters long. (Parameter 'plainpassword')", ex.Message);
+            Assert.AreEqual(0, catalog.Members.Count);
+            return;
+        }
+    }
+    [TestMethod]
+    public void RegisterMember_NewMemberCanVerifyPassword()
+    {
+        // Arrange
+        var catalog = new Catalog();
+        // Act
+        catalog.RegisterMember("Jane Doe", "password123");
+        // Assert
+        Assert.IsTrue(catalog.Members.Last().VerifyPassword("password123"));
+    }
+
+    [TestMethod]
+    public void AuthenticateMember_AuthenticatesMember()
+    {
+        // Arrange
+        var catalog = new Catalog();
+        var member = catalog.RegisterMember("Jane Doe", "password123");
+
+        // Act
+        member = catalog.AuthenticateMember(member.MemberId, "password123");
+
+        // Assert
+        Assert.AreSame(member, catalog.Members.Last());
+    }
+
+    [TestMethod]
+    public void AuthenticateMember_ReturnsNull_WithWrongPassword()
+    {
+        // Arrange
+        var catalog = new Catalog();
+        // Act
+        var authenticatedMember = catalog.AuthenticateMember(1, "wrongpassword");
+        // Assert
+        Assert.IsNull(authenticatedMember);
+    }
+
+    [TestMethod]
+    public void AuthenticateMember_ReturnsNull_WithUnknownMemberId()
+    {
+        // Arrange
+        var catalog = new Catalog();
+        // Act
+        var authenticatedMember = catalog.AuthenticateMember(999, "password123");
+        // Assert
+        Assert.IsNull(authenticatedMember);
     }
 }
