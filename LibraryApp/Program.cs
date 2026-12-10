@@ -72,15 +72,15 @@ public class Program
             {
                 ReserveBook();
             }
-            else if(userChoice == "4")
+            else if (userChoice == "4")
             {
                 ReservedBookList();
             }
-            else if(userChoice == "5")
+            else if (userChoice == "5")
             {
                 ShowCheckedOutBooks();
             }
-            else if(userChoice == "6")
+            else if (userChoice == "6")
             {
                 SwapMembers();
             }
@@ -277,7 +277,7 @@ public class Program
         ClearConsole();
         var reservedBooks = signedInMember.ReservedBooks;
         Console.WriteLine($"Reserved books for {signedInMember.Name}:");
-        if(reservedBooks.Count > 0)
+        if (reservedBooks.Count > 0)
         {
             foreach (var Book in reservedBooks)
             {
@@ -298,7 +298,7 @@ public class Program
         ClearConsole();
         var checkedOutBooks = signedInMember.CheckedOutBooks;
         Console.WriteLine($"Books checked out for {signedInMember.Name}:");
-        if(checkedOutBooks.Count > 0)
+        if (checkedOutBooks.Count > 0)
         {
             foreach (var Book in checkedOutBooks)
             {
