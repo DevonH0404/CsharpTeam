@@ -15,14 +15,13 @@ public class Program
         // optimally for book reservation, we load from a csv and if a member is reserving a book and it's available, we check it out for them automatically
         try
         {
+            catalog.AddMember(member2);
+
+            // create member for testing
+            catalog.AddMember(member);
             catalog.FileRead();
             if (catalog.Books.Count == 0)
             {
-                Member member2 = new Member("TestMember2", 2, "password456");
-                catalog.AddMember(member2);
-
-                // create member for testing
-                catalog.AddMember(member);
 
                 // Removed 'var' so it uses the class-level static catalog field instead of shadowing it
                 catalog.AddBook(new Book("The Pragmatic Programmer", "David Thomas", "9780135957059", 3));
@@ -34,7 +33,7 @@ public class Program
                 // member2 checks out book to test reservation and unavailable functionality
 
                 // this was messing up the smoke test
-                //catalog.CheckOutBook("9781942788003", member2.MemberId);
+                catalog.CheckOutBook("9781942788003", member2.MemberId);
 
                 catalog.FileWrite();
             }
@@ -202,7 +201,7 @@ public class Program
                         // return the book
                         Book selectedBook = returnableBooks[index];
 
-                        catalog.ReturnBook(selectedBook.Isbn, member.MemberId);
+                        catalog.ReturnBook(selectedBook.Isbn, signedInMember.MemberId);
                         // removes the book from the member's checked out list in memory and write the updated list to file
                         member.CheckedOutBooks.Remove(selectedBook);
                         member.FileWrite();
