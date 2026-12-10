@@ -43,7 +43,7 @@ public class SmokeTests
             "The application process could not be started.");
 
         // when menu loads, select option 4 to exit the application
-        process.StandardInput.WriteLine("4");
+        process.StandardInput.WriteLine("7");
 
         // close input stream, (use this when we will no longer be giving the application any more input)
         process.StandardInput.Close();
@@ -70,7 +70,10 @@ public class SmokeTests
         StringAssert.Contains(output, "1. Checkout book");
         StringAssert.Contains(output, "2. Return Book");
         StringAssert.Contains(output, "3. Reserve a Book");
-        StringAssert.Contains(output, "4. Exit");
+        StringAssert.Contains(output, "4. Show My Reserved Books");
+        StringAssert.Contains(output, "5. Show My Checked Out Books");
+        StringAssert.Contains(output, "6. Swap members");
+        StringAssert.Contains(output, "7. Exit");
 
         // did the application exit successfully?
         StringAssert.Contains(output, "Exiting the application.");
