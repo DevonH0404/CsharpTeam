@@ -8,14 +8,13 @@ public class Program
     // just create a member on program run for demo, if we implement a csv, store members in there
     private static Member member = new Member("TestMember", 1, "password123");
     private static Member member2 = new Member("TestMember2", 2, "password456");
-    private static Member? signedInMember;
+    private static Member signedInMember = member;
 
     public static void Main(string[] args)
     {
         // optimally for book reservation, we load from a csv and if a member is reserving a book and it's available, we check it out for them automatically
         try
         {
-            signedInMember = member;
             catalog.AddMember(member2);
 
             // create member for testing
