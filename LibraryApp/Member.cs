@@ -20,6 +20,7 @@ namespace LibraryApp
         public string Name { get { return _name; } set { _name = value; } }
         public int MemberId { get { return _memberId; } set { _memberId = value; } }
         public List<Book> CheckedOutBooks { get { return _checkedOutBooks; } set { _checkedOutBooks = value; } }
+        public List<Book> ReservedBooks { get; set; } = new();
         public readonly string? Salt;
         public readonly string? HashedPassword;
 

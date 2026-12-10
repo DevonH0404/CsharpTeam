@@ -7,20 +7,21 @@ public class Program
 
     // just create a member on program run for demo, if we implement a csv, store members in there
     private static Member member = new Member("TestMember", 1, "password123");
+    private static Member member2 = new Member("TestMember2", 2, "password456");
+    private static Member signedInMember = member;
 
     public static void Main(string[] args)
     {
         // optimally for book reservation, we load from a csv and if a member is reserving a book and it's available, we check it out for them automatically
         try
         {
+            catalog.AddMember(member2);
+
+            // create member for testing
+            catalog.AddMember(member);
             catalog.FileRead();
             if (catalog.Books.Count == 0)
             {
-                Member member2 = new Member("TestMember2", 2, "password456");
-                catalog.AddMember(member2);
-
-                // create member for testing
-                catalog.AddMember(member);
 
                 // Removed 'var' so it uses the class-level static catalog field instead of shadowing it
                 catalog.AddBook(new Book("The Pragmatic Programmer", "David Thomas", "9780135957059", 3));
@@ -32,7 +33,7 @@ public class Program
                 // member2 checks out book to test reservation and unavailable functionality
 
                 // this was messing up the smoke test
-                //catalog.CheckOutBook("9781942788003", member2.MemberId);
+                catalog.CheckOutBook("9781942788003", member2.MemberId);
 
                 catalog.FileWrite();
             }
@@ -61,7 +62,9 @@ public class Program
 
         while (true)
         {
-            Console.WriteLine("Please choose an option:\n1. Checkout book\n2. Return Book\n3. Reserve a Book\n4. Exit");
+            Console.WriteLine($"Signed in as: {signedInMember.Name}");
+            Console.WriteLine("Please choose an option:\n1. Checkout book\n2. Return Book\n3. Reserve a Book\n4. Show My Reserved Books\n" +
+                "5. Show My Checked Out Books\n6. Swap members\n7. Exit");
             string? userChoice = Console.ReadLine();
 
             // menu choices go to the associated method
@@ -77,8 +80,20 @@ public class Program
             {
                 ReserveBook();
             }
-            // exits program, maybe just change this to if they give a blank string, so if we add more menu options they dont have to be 5,6,7 etc...
             else if (userChoice == "4")
+            {
+                ReservedBookList();
+            }
+            else if (userChoice == "5")
+            {
+                ShowCheckedOutBooks();
+            }
+            else if (userChoice == "6")
+            {
+                SwapMembers();
+            }
+            // exits program, maybe just change this to if they give a blank string, so if we add more menu options they dont have to be 5,6,7 etc...
+            else if (userChoice == "7")
             {
                 Console.WriteLine("Exiting the application.");
                 break;
@@ -124,7 +139,7 @@ public class Program
                             // select book and check it out
                             Book selectedBook = availableBooks[index];
 
-                            catalog.CheckOutBook(selectedBook.Isbn, member.MemberId);
+                            catalog.CheckOutBook(selectedBook.Isbn, signedInMember.MemberId);
                         }
                         else
                         {
@@ -143,6 +158,7 @@ public class Program
 
                 Console.WriteLine("Press 'enter' to continue.");
                 Console.ReadLine();
+                ClearConsole();
                 break;
             }
             catch (Exception)
@@ -160,7 +176,7 @@ public class Program
         {
             // only show books that are being checked out currently by the member
             var returnableBooks = catalog.Books
-                .Where(x => member.CheckedOutBooks.Contains(x))
+                .Where(x => signedInMember.CheckedOutBooks.Contains(x))
                 .ToList();
 
             // if their are books, display them
@@ -185,7 +201,7 @@ public class Program
                         // return the book
                         Book selectedBook = returnableBooks[index];
 
-                        catalog.ReturnBook(selectedBook.Isbn, member.MemberId);
+                        catalog.ReturnBook(selectedBook.Isbn, signedInMember.MemberId);
                         // removes the book from the member's checked out list in memory and write the updated list to file
                         member.CheckedOutBooks.Remove(selectedBook);
                         member.FileWrite();
@@ -220,7 +236,7 @@ public class Program
 
         // only show books where their are no available copies, and the member doesn't currently have it reserved
         var reservableBooks = catalog.Books
-            .Where(x => x.AvailableCopies == 0 && !x.ReservedMembers.Contains(member))
+            .Where(x => x.AvailableCopies == 0 && !x.ReservedMembers.Contains(signedInMember))
             .ToList();
 
         // display reservable books if their are any
@@ -245,7 +261,7 @@ public class Program
                     // reserve the book
                     Book selectedBook = reservableBooks[index];
 
-                    selectedBook.Reserve(member);
+                    selectedBook.Reserve(signedInMember);
                 }
                 else
                 {
@@ -262,6 +278,65 @@ public class Program
             Console.WriteLine("All books are currently available.");
         }
 
+        Console.WriteLine("Press 'enter' to continue.");
+        Console.ReadLine();
+        ClearConsole();
+    }
+
+    public static void ReservedBookList()
+    {
+        ClearConsole();
+        var reservedBooks = signedInMember.ReservedBooks;
+        Console.WriteLine($"Reserved books for {signedInMember.Name}:");
+        if (reservedBooks.Count > 0)
+        {
+            foreach (var Book in reservedBooks)
+            {
+                Console.WriteLine($" - {Book.Title} by {Book.Author}");
+            }
+        }
+        else
+        {
+            Console.WriteLine("You don't have any books reserved.");
+        }
+        Console.WriteLine("Press 'enter' to continue.");
+        Console.ReadLine();
+        ClearConsole();
+    }
+
+    public static void ShowCheckedOutBooks()
+    {
+        ClearConsole();
+        var checkedOutBooks = signedInMember.CheckedOutBooks;
+        Console.WriteLine($"Books checked out for {signedInMember.Name}:");
+        if (checkedOutBooks.Count > 0)
+        {
+            foreach (var Book in checkedOutBooks)
+            {
+                Console.WriteLine($" - {Book.Title} by {Book.Author}");
+            }
+        }
+        else
+        {
+            Console.WriteLine("You don't have any books checked out.");
+        }
+        Console.WriteLine("Press 'enter' to continue.");
+        Console.ReadLine();
+        ClearConsole();
+    }
+
+    public static void SwapMembers()
+    {
+        ClearConsole();
+        if (signedInMember == member)
+        {
+            signedInMember = member2;
+        }
+        else
+        {
+            signedInMember = member;
+        }
+        Console.WriteLine($"Now signed in as {signedInMember.Name}");
         Console.WriteLine("Press 'enter' to continue.");
         Console.ReadLine();
         ClearConsole();
